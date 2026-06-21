@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Admin Dashboard</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="css/style.min.css" rel="stylesheet">
+    <link href="css/admin.css" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <main class="admin-shell">
+        <section id="loginPanel" class="admin-login">
+            <div class="login-card">
+                <p class="eyebrow">Owner Access</p>
+                <h1>Restaurant Dashboard</h1>
+                <p class="muted">Manage bookings, gallery images, site details, and homepage visuals.</p>
+                <form id="loginForm">
+                    <label>Username<input name="username" autocomplete="username" required></label>
+                    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+                    <button class="btn btn-primary btn-block py-3" type="submit">Sign In</button>
+                    <p id="loginMessage" class="form-message"></p>
+                </form>
+            </div>
+        </section>
+
+        <section id="dashboardPanel" class="dashboard d-none">
+            <aside class="admin-sidebar">
+                <h2>KOPPEE</h2>
+                <a href="#bookings"><i class="fa fa-calendar-alt"></i> Bookings</a>
+                <a href="#media"><i class="fa fa-images"></i> Menu Images</a>
+                <a href="#restaurant-gallery"><i class="fa fa-camera"></i> Restaurant Gallery</a>
+                <a href="#settings"><i class="fa fa-cog"></i> Website Settings</a>
+                <a href="#home-images"><i class="fa fa-image"></i> Homepage Images</a>
+                <button id="logoutBtn" type="button"><i class="fa fa-sign-out-alt"></i> Logout</button>
+            </aside>
+            <div class="admin-main">
+                <header class="admin-topbar">
+                    <div>
+                        <p class="eyebrow">Live Template Control</p>
+                        <h1>Admin Dashboard</h1>
+                    </div>
+                    <a class="btn btn-outline-primary" href="index.html">View Website</a>
+                </header>
+
+                <section id="bookings" class="admin-card">
+                    <div class="card-heading">
+                        <div><p class="eyebrow">Reservations</p><h2>Bookings</h2></div>
+                        <button id="refreshBookings" class="btn btn-secondary" type="button">Refresh</button>
+                    </div>
+                    <div id="bookingsList" class="table-wrap"></div>
+                </section>
+
+                <section id="media" class="admin-card">
+                    <div class="card-heading"><div><p class="eyebrow">Cloudinary</p><h2>Menu & Item Images</h2></div></div>
+                    <form id="mediaForm" class="grid-form">
+                        <label>Image Title<input name="title" placeholder="Lunch menu / Paneer platter" required></label>
+                        <label>Image Type<select name="type"><option value="full-menu">Full menu image</option><option value="item">Individual item image</option></select></label>
+                        <label class="wide">Upload Image<input name="image" type="file" accept="image/*" required></label>
+                        <button class="btn btn-primary" type="submit">Upload to Cloudinary</button>
+                        <p id="mediaMessage" class="form-message wide"></p>
+                    </form>
+                    <div id="mediaList" class="media-grid"></div>
+                </section>
+
+                <section id="restaurant-gallery" class="admin-card">
+                    <div class="card-heading"><div><p class="eyebrow">Gallery Page</p><h2>Restaurant Images</h2></div></div>
+                    <form id="restaurantForm" class="grid-form">
+                        <input type="hidden" name="type" value="restaurant">
+                        <label>Image Title<input name="title" placeholder="Dining hall / Rooftop seating / Birthday setup" required></label>
+                        <label class="wide">Upload Image<input name="image" type="file" accept="image/*" required></label>
+                        <button class="btn btn-primary" type="submit">Upload Restaurant Image</button>
+                        <p id="restaurantMessage" class="form-message wide"></p>
+                    </form>
+                    <div id="restaurantList" class="media-grid"></div>
+                </section>
+
+                <section id="settings" class="admin-card">
+                    <div class="card-heading"><div><p class="eyebrow">Public Site</p><h2>Website Settings</h2></div></div>
+                    <form id="settingsForm" class="grid-form">
+                        <label>Hotel / Restaurant Name<input name="siteName" required></label>
+                        <label>Facebook Link<input name="facebook"></label>
+                        <label>Instagram Link<input name="instagram"></label>
+                        <label>Twitter / X Link<input name="twitter"></label>
+                        <label>Opening Time<input name="openingTime"></label>
+                        <label>Closing Time<input name="closingTime"></label>
+                        <label class="wide">Google Maps iframe code or src link<textarea name="mapsEmbed" rows="3"></textarea></label>
+                        <button class="btn btn-primary" type="submit">Save Settings</button>
+                        <p id="settingsMessage" class="form-message wide"></p>
+                    </form>
+                </section>
+
+                <section id="home-images" class="admin-card">
+                    <div class="card-heading"><div><p class="eyebrow">Cloudinary URLs</p><h2>Homepage Image Settings</h2></div></div>
+                    <form id="imagesForm" class="grid-form image-fields"></form>
+                </section>
+            </div>
+        </section>
+    </main>
+    <script src="js/admin.js"></script>
+</body>
+</html>
