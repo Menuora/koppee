@@ -1,8 +1,18 @@
 (async function () {
   const fallbackMap = 'https://maps.google.com/maps?q=restaurant&t=&z=13&ie=UTF8&iwloc=&output=embed';
   try {
-    const response = await fetch('/api/settings');
-    const { settings, images } = await response.json();
+    let settings, images;
+    if (window.dbApi) {
+      const data = await window.dbApi.dbGetSettings();
+      settings = data.settings;
+      images = data.images;
+    } else {
+      const response = await fetch('/api/settings');
+      const data = await response.json();
+      settings = data.settings;
+      images = data.images;
+    }
+
     document.querySelectorAll('[data-site-name]').forEach((el) => { el.textContent = settings.siteName || 'KOPPEE'; });
     document.querySelectorAll('[data-opening-hours]').forEach((el) => { el.textContent = `${settings.openingTime || '08:00 AM'} - ${settings.closingTime || '10:00 PM'}`; });
     document.querySelectorAll('[data-social="facebook"]').forEach((el) => { el.href = settings.facebook || '#'; });
@@ -16,5 +26,7 @@
         else el.style.backgroundImage = `url('${value}')`;
       });
     });
-  } catch {}
+  } catch (e) {
+    console.error('Error loading settings:', e);
+  }
 })();

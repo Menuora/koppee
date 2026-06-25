@@ -16,7 +16,7 @@
                 <h1>Restaurant Dashboard</h1>
                 <p class="muted">Manage bookings, gallery images, site details, and homepage visuals.</p>
                 <form id="loginForm">
-                    <label>Username<input name="username" autocomplete="username" required></label>
+                    <label>Username or Email<input name="username" autocomplete="username" required></label>
                     <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
                     <button class="btn btn-primary btn-block py-3" type="submit">Sign In</button>
                     <p id="loginMessage" class="form-message"></p>
@@ -32,6 +32,7 @@
                 <a href="#restaurant-gallery"><i class="fa fa-camera"></i> Restaurant Gallery</a>
                 <a href="#settings"><i class="fa fa-cog"></i> Website Settings</a>
                 <a href="#home-images"><i class="fa fa-image"></i> Homepage Images</a>
+                <a href="#change-password"><i class="fa fa-key"></i> Change Password</a>
                 <button id="logoutBtn" type="button"><i class="fa fa-sign-out-alt"></i> Logout</button>
             </aside>
             <div class="admin-main">
@@ -94,9 +95,27 @@
                     <div class="card-heading"><div><p class="eyebrow">Cloudinary URLs</p><h2>Homepage Image Settings</h2></div></div>
                     <form id="imagesForm" class="grid-form image-fields"></form>
                 </section>
+
+                <section id="change-password" class="admin-card">
+                    <div class="card-heading"><div><p class="eyebrow">Security</p><h2>Change Password</h2></div></div>
+                    <form id="passwordForm" class="grid-form">
+                        <label>Current Password<input name="currentPassword" type="password" required></label>
+                        <label>New Password<input name="newPassword" type="password" required></label>
+                        <label>Confirm New Password<input name="confirmPassword" type="password" required></label>
+                        <button class="btn btn-primary" type="submit">Update Password</button>
+                        <p id="passwordMessage" class="form-message wide"></p>
+                    </form>
+                </section>
             </div>
         </section>
     </main>
+
+    <!-- Firebase Compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="js/env.js"></script>
+    <script src="js/firebase-db.js"></script>
     <script src="js/admin.js"></script>
 </body>
 </html>

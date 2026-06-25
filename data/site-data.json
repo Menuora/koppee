@@ -1,0 +1,41 @@
+{
+  "bookings": [
+    {
+      "id": "mqqq4xch",
+      "name": "Smoke Guest",
+      "phone": "1234567890",
+      "email": "",
+      "date": "2026-06-15",
+      "time": "19:00",
+      "guests": "2",
+      "message": "",
+      "createdAt": "2026-06-23T14:12:51.281Z"
+    }
+  ],
+  "media": [],
+  "settings": {
+    "siteName": "KOPPEE",
+    "facebook": "#",
+    "instagram": "#",
+    "twitter": "#",
+    "mapsEmbed": "",
+    "openingTime": "08:00 AM",
+    "closingTime": "10:00 PM"
+  },
+  "images": {
+    "heroImage1": "img/carousel-1.jpg",
+    "heroImage1Secondary": "img/menu-1.jpg",
+    "heroImage2": "img/carousel-2.jpg",
+    "heroImage2Secondary": "img/menu-2.jpg",
+    "heroImage3": "img/bg.jpg",
+    "heroImage4": "img/service-1.jpg",
+    "heroImage5": "img/service-2.jpg",
+    "heroImage6": "img/service-4.jpg",
+    "aboutImage1": "img/about.png",
+    "aboutImage2": "img/service-1.jpg",
+    "bookingImage": "img/bg.jpg",
+    "menuHeaderImage": "img/bg.jpg",
+    "galleryHeaderImage": "img/bg.jpg",
+    "contactHeaderImage": "img/bg.jpg"
+  }
+}
